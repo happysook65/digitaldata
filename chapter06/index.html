@@ -1,0 +1,1425 @@
+
+<!doctype html>
+<html lang="ko" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="데이터 압축·암호화의 원리를 일상 속 사례로 이해하고, 빅데이터를 직접 수집·정제·시각화하는 경험을 통해 데이터 리터러시를 키우는 8차시 정규 교과 교육자료입니다.">
+      
+      
+        <meta name="author" content="Created with EduFlow">
+      
+      
+      
+        <link rel="prev" href="../chapter05/">
+      
+      
+        <link rel="next" href="../chapter07/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.3">
+    
+    
+      
+        <title>데이터 깨끗하게 다듬기 — 전처리 실습 - 디지털 데이터의 압축·암호화와 빅데이터</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Noto+Sans+KR:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Noto Sans KR";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/custom.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="deep-purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#_1" class="md-skip">
+          콘텐츠로 이동
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="상단/헤더">
+    <a href=".." title="디지털 데이터의 압축·암호화와 빅데이터" class="md-header__button md-logo" aria-label="디지털 데이터의 압축·암호화와 빅데이터" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            디지털 데이터의 압축·암호화와 빅데이터
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              데이터 깨끗하게 다듬기 — 전처리 실습
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="deep-purple"  aria-label="다크 모드로 전환"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="다크 모드로 전환" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="deep-purple"  aria-label="라이트 모드로 전환"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="라이트 모드로 전환" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="검색" placeholder="검색" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="검색">
+        
+        <button type="reset" class="md-search__icon md-icon" title="지우기" aria-label="지우기" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            검색 초기화
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="탭" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../chapter01/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Part 1 - 디지털 데이터의 압축과 암호화
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../chapter04/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Part 2 - 빅데이터 수집과 전처리
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../chapter07/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Part 3 - 데이터 시각화와 결과물 완성
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="네비게이션" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="디지털 데이터의 압축·암호화와 빅데이터" class="md-nav__button md-logo" aria-label="디지털 데이터의 압축·암호화와 빅데이터" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    디지털 데이터의 압축·암호화와 빅데이터
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 1 - 디지털 데이터의 압축과 암호화
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part 1 - 디지털 데이터의 압축과 암호화
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    데이터는 왜 줄여야 할까? — 압축의 원리
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    비밀을 지키는 기술 — 암호화의 원리
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    압축하고 암호화하기 — 통합 실습
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 2 - 빅데이터 수집과 전처리
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part 2 - 빅데이터 수집과 전처리
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    빅데이터란 무엇일까? — 개념과 수집
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    데이터 들여다보기 — 구조 파악과 문제 발견
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    데이터 깨끗하게 다듬기 — 전처리 실습
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    데이터 깨끗하게 다듬기 — 전처리 실습
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="목차">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      목차
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎯 이 장에서 배우는 것
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📚 핵심 개념
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="📚 핵심 개념">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        개념 1: 데이터 전처리
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        개념 2: 전처리 작업 일지
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔨 따라하기
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🔨 따라하기">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1: 중복 데이터 제거하기
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2: 결측값(빈 칸) 처리하기
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-3-trim" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3: 서식 통일하기 (찾기 및 바꾸기 + TRIM)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4: 전처리 전후 비교하기
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 5: 전처리 작업 일지 완성하기
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📝 오늘 사용한 핵심 수식 모음
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⚠️ 주의할 점
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✅ 점검하기
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔗 다음 장 미리보기
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 3 - 데이터 시각화와 결과물 완성
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part 3 - 데이터 시각화와 결과물 완성
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    데이터를 그림으로 말하기 — 시각화 실습
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    나의 데이터 이야기 완성하기 — 최종 결과물 제출
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="목차">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      목차
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎯 이 장에서 배우는 것
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📚 핵심 개념
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="📚 핵심 개념">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        개념 1: 데이터 전처리
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        개념 2: 전처리 작업 일지
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔨 따라하기
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🔨 따라하기">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1: 중복 데이터 제거하기
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2: 결측값(빈 칸) 처리하기
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-3-trim" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3: 서식 통일하기 (찾기 및 바꾸기 + TRIM)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4: 전처리 전후 비교하기
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 5: 전처리 작업 일지 완성하기
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📝 오늘 사용한 핵심 수식 모음
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⚠️ 주의할 점
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✅ 점검하기
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔗 다음 장 미리보기
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="_1">데이터 깨끗하게 다듬기 — 전처리 실습<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
+<p><strong>Part 2</strong>: 빅데이터 수집과 전처리 | ⏱️ 50분</p>
+<hr />
+<h2 id="_2">🎯 이 장에서 배우는 것<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 스프레드시트 기능으로 결측값 처리, 중복 제거, 서식 통일 등 전처리를 수행할 수 있다</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 전처리 전후 데이터를 비교하여 품질 개선 효과를 설명할 수 있다</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 전처리 작업 일지를 작성하여 재현 가능한 기록을 남길 수 있다</li>
+</ul>
+<hr />
+<h2 id="_3">📚 핵심 개념<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<h3 id="1">개념 1: 데이터 전처리<a class="headerlink" href="#1" title="Permanent link">&para;</a></h3>
+<p><strong>"전처리는 요리 전 재료 손질과 같아요"</strong> 🥕</p>
+<p>당근의 흙을 씻고, 상한 부분을 잘라내고, 같은 크기로 썰어야 맛있는 요리가 되듯이, 데이터도 분석 전에 깨끗하게 다듬어야 정확한 결과를 얻을 수 있습니다.</p>
+<p><strong>정확한 정의</strong>: 데이터 전처리란 수집한 원본 데이터에서 오류·누락·중복·불일치를 찾아 수정하여 분석에 적합한 상태로 만드는 과정입니다.</p>
+<p><strong>대표적인 전처리 작업 3가지</strong>:
+- <strong>결측값 처리</strong>: 비어 있는 칸을 적절한 값으로 채우거나 해당 행을 삭제
+- <strong>중복 제거</strong>: 똑같은 데이터가 여러 번 들어간 것을 하나만 남김
+- <strong>서식 통일</strong>: "서울", "서울시", "Seoul"처럼 같은 의미인데 다르게 적힌 것을 하나로 통일</p>
+<h3 id="2">개념 2: 전처리 작업 일지<a class="headerlink" href="#2" title="Permanent link">&para;</a></h3>
+<p><strong>"작업 일지는 요리 레시피와 같아요"</strong> 📋</p>
+<p>내가 어떤 재료를 어떻게 손질했는지 적어두면, 다음에 같은 요리를 할 때 그대로 따라할 수 있죠. 전처리 작업 일지도 마찬가지입니다.</p>
+<p><strong>정확한 정의</strong>: 전처리 작업 일지란 각 단계에서 <strong>무엇을</strong>, <strong>왜</strong>, <strong>어떻게</strong> 수정했는지 기록한 문서입니다. 이 기록이 있어야 다른 사람(또는 미래의 나)이 같은 작업을 재현할 수 있습니다.</p>
+<p><strong>기록할 내용</strong>:
+- <strong>단계 번호</strong>: 작업 순서
+- <strong>작업 내용</strong>: 어떤 전처리를 했는지
+- <strong>이유</strong>: 왜 이 작업이 필요했는지
+- <strong>변경 사항</strong>: 몇 건이 수정/삭제되었는지</p>
+<hr />
+<h2 id="_4">🔨 따라하기<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p>💡 지난 차시에서 품질 점검한 스프레드시트를 그대로 사용합니다. 전처리 전에 <strong>원본 시트를 반드시 복사</strong>해두세요! (시트 탭 우클릭 → "복사")</p>
+</blockquote>
+<h3 id="step-1">Step 1: 중복 데이터 제거하기<a class="headerlink" href="#step-1" title="Permanent link">&para;</a></h3>
+<p>같은 데이터가 두 번 이상 입력된 행을 삭제합니다.</p>
+<p><strong>방법</strong>:
+1. 데이터가 있는 전체 영역을 선택합니다 (<code>Ctrl + A</code>)
+2. 메뉴에서 <strong>데이터 → 데이터 정리 → 중복 항목 삭제</strong>를 클릭합니다
+3. 비교할 열을 모두 선택한 뒤 <strong>중복 항목 삭제</strong> 버튼을 누릅니다
+4. "○개의 중복 행을 찾아 삭제했습니다"라는 메시지를 확인합니다</p>
+<p><strong>작업 일지 기록 예시</strong>:
+- <strong>단계</strong>: 1단계 — 중복 제거
+- <strong>이유</strong>: 동일한 응답이 2회 이상 기록된 경우 분석 결과가 왜곡됨
+- <strong>결과</strong>: 3건의 중복 행 삭제 (150행 → 147행)</p>
+<h3 id="step-2">Step 2: 결측값(빈 칸) 처리하기<a class="headerlink" href="#step-2" title="Permanent link">&para;</a></h3>
+<p>비어 있는 칸을 찾아서 적절히 처리합니다.</p>
+<p><strong>방법 A — 빈 칸을 평균값으로 채우기</strong> (숫자 데이터):</p>
+<p>스프레드시트의 <code>IF</code> 함수와 <code>AVERAGE</code> 함수를 조합합니다. 예를 들어 B열의 "점수" 데이터에 빈 칸이 있다면, 새로운 열(예: C열)에 다음 수식을 입력합니다.</p>
+<p><strong>수식</strong>:
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>=IF(B2=&quot;&quot;, ROUND(AVERAGE(B:B), 0), B2)
+</span></code></pre></div></p>
+<p><strong>수식 해석</strong>:
+- <code>B2=""</code> → B2 칸이 비어 있으면
+- <code>ROUND(AVERAGE(B:B), 0)</code> → B열 전체 평균을 반올림해서 채우고
+- 비어 있지 않으면 → 원래 값(<code>B2</code>)을 그대로 유지</p>
+<p>이 수식을 아래로 쭉 드래그하면 모든 행에 적용됩니다.</p>
+<p><strong>방법 B — 빈 칸이 있는 행 삭제</strong> (텍스트 데이터):
+1. 해당 열을 선택하고 <strong>데이터 → 필터 만들기</strong>
+2. 필터 아이콘 클릭 → <strong>(비어있음)</strong>만 체크
+3. 나타난 빈 행들을 선택하여 삭제
+4. 필터를 해제하여 전체 데이터 확인</p>
+<p><strong>작업 일지 기록 예시</strong>:
+- <strong>단계</strong>: 2단계 — 결측값 처리
+- <strong>이유</strong>: 빈 칸이 있으면 평균·합계 등 계산이 부정확해짐
+- <strong>결과</strong>: 점수 열 빈 칸 5건 → 평균값(72)으로 대체 / 이름 열 빈 칸 2건 → 해당 행 삭제</p>
+<h3 id="step-3-trim">Step 3: 서식 통일하기 (찾기 및 바꾸기 + TRIM)<a class="headerlink" href="#step-3-trim" title="Permanent link">&para;</a></h3>
+<p>같은 의미인데 다르게 표기된 데이터를 하나로 통일합니다.</p>
+<p><strong>3-1. 찾기 및 바꾸기</strong>:
+1. <code>Ctrl + H</code>를 눌러 "찾기 및 바꾸기" 창을 엽니다
+2. 찾을 내용: <code>서울특별시</code> → 바꿀 내용: <code>서울</code>
+3. <strong>모두 바꾸기</strong> 클릭
+4. 같은 방식으로 <code>부산광역시</code> → <code>부산</code> 등 통일</p>
+<p><strong>3-2. 불필요한 공백 제거 (TRIM 함수)</strong>:</p>
+<p>이름 앞뒤에 실수로 들어간 공백을 제거합니다. 새 열에 다음 수식을 입력하세요.</p>
+<p><strong>수식</strong>:
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>=TRIM(A2)
+</span></code></pre></div></p>
+<p>이 수식은 텍스트 앞뒤의 불필요한 공백을 깔끔하게 제거해줍니다. 수식을 아래로 드래그한 뒤, 결과를 복사하여 <strong>값만 붙여넣기</strong> (<code>Ctrl+Shift+V</code>)로 원래 열에 덮어쓰면 됩니다.</p>
+<p><strong>작업 일지 기록 예시</strong>:
+- <strong>단계</strong>: 3단계 — 서식 통일
+- <strong>이유</strong>: 같은 지역이 다른 이름으로 기록되면 집계 시 별도 항목으로 분리됨
+- <strong>결과</strong>: "서울특별시" → "서울" 12건 변경 / 공백 제거 8건</p>
+<h3 id="step-4">Step 4: 전처리 전후 비교하기<a class="headerlink" href="#step-4" title="Permanent link">&para;</a></h3>
+<p>원본 시트와 전처리 완료 시트를 나란히 놓고 변화를 확인합니다.</p>
+<div class="mermaid">flowchart LR
+    A["🔴 원본 데이터\n150행\n빈 칸 7건\n중복 3건\n서식 불일치 20건"] 
+    --&gt;|전처리| 
+    B["🟢 정제된 데이터\n145행\n빈 칸 0건\n중복 0건\n서식 통일 완료"]</div>
+<p><strong>확인 포인트</strong>:
+- <strong>행 수 변화</strong>: 원본 몇 행 → 정제 후 몇 행?
+- <strong>빈 칸 수</strong>: <code>COUNTBLANK</code> 함수로 확인 → <code>=COUNTBLANK(B2:B145)</code> 결과가 0이면 성공!
+- <strong>중복 수</strong>: 다시 "중복 항목 삭제"를 실행해서 "중복 없음" 메시지가 뜨는지 확인</p>
+<h3 id="step-5">Step 5: 전처리 작업 일지 완성하기<a class="headerlink" href="#step-5" title="Permanent link">&para;</a></h3>
+<p>새 시트를 만들어 "전처리 작업 일지"라고 이름 붙이고, 지금까지 기록한 내용을 정리합니다.</p>
+<p><strong>작업 일지 양식</strong>:
+- <strong>프로젝트명</strong>: (우리 팀의 탐구 주제)
+- <strong>원본 파일명</strong>: (원본 시트 이름)
+- <strong>작업 일시</strong>: (오늘 날짜)
+- <strong>1단계</strong>: 중복 제거 — 이유, 방법, 결과
+- <strong>2단계</strong>: 결측값 처리 — 이유, 방법, 결과
+- <strong>3단계</strong>: 서식 통일 — 이유, 방법, 결과
+- <strong>최종 요약</strong>: 원본 ○행 → 정제 후 ○행, 수정 총 ○건</p>
+<blockquote>
+<p>🎉 이 작업 일지는 나중에 최종 보고서의 "방법" 섹션으로 활용됩니다!</p>
+</blockquote>
+<hr />
+<h2 id="_5">📝 오늘 사용한 핵심 수식 모음<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>결측값 대체:  =IF(B2=&quot;&quot;, ROUND(AVERAGE(B:B), 0), B2)
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>공백 제거:    =TRIM(A2)
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>빈 칸 세기:   =COUNTBLANK(B2:B145)
+</span></code></pre></div>
+<hr />
+<h2 id="_6">⚠️ 주의할 점<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<ol>
+<li>
+<p><strong>원본은 반드시 보존하세요!</strong> 전처리 작업 전에 시트를 복사해두지 않으면, 실수했을 때 되돌릴 수 없습니다. "원본_백업"이라는 이름으로 복사본을 꼭 만들어두세요.</p>
+</li>
+<li>
+<p><strong>결측값을 무조건 평균으로 채우면 안 됩니다!</strong> 빈 칸이 전체 데이터의 절반 이상이라면 평균으로 채우는 것은 의미가 없습니다. 그런 열은 분석에서 제외하는 것이 나을 수 있어요. 빈 칸 비율이 <strong>10% 이내</strong>일 때 평균 대체가 적절합니다.</p>
+</li>
+</ol>
+<hr />
+<h2 id="_7">✅ 점검하기<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
+<p><strong>1. 다음 중 전처리 작업의 올바른 순서로 적절한 것은?</strong>
+- ㄱ. 서식 통일 → 결측값 처리 → 중복 제거
+- ㄴ. 중복 제거 → 결측값 처리 → 서식 통일
+- ㄷ. 결측값 처리 → 서식 통일 → 중복 제거</p>
+<details><summary>정답 확인</summary>
+
+**ㄴ**이 가장 적절합니다. 중복을 먼저 제거해야 불필요한 행에 대해 결측값 처리나 서식 통일 작업을 하지 않아도 됩니다. 다만 상황에 따라 순서가 달라질 수 있으므로, 중요한 것은 **왜 그 순서로 했는지 기록하는 것**입니다.
+
+</details>
+
+<p><strong>2. <code>=IF(B2="", AVERAGE(B:B), B2)</code> 수식에서 B2에 값이 들어 있다면 결과는?</strong></p>
+<details><summary>정답 확인</summary>
+
+B2에 이미 값이 있으므로 조건 `B2=""`가 거짓(FALSE)이 됩니다. 따라서 **B2의 원래 값이 그대로 출력**됩니다.
+
+</details>
+
+<p><strong>3. 전처리 작업 일지에 반드시 포함해야 할 세 가지 요소는?</strong></p>
+<details><summary>정답 확인</summary>
+
+**무엇을**(어떤 작업을 했는지), **왜**(그 작업이 필요한 이유), **어떻게/결과**(몇 건이 변경되었는지)입니다. 이 세 가지가 있어야 나중에 같은 작업을 재현할 수 있습니다.
+
+</details>
+
+<hr />
+<h2 id="_8">🔗 다음 장 미리보기<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
+<p>데이터가 깨끗해졌으니, 이제 이 데이터로 <strong>무엇을 발견할 수 있는지</strong> 살펴볼 차례입니다! 다음 장에서는 정제된 데이터를 <strong>차트와 그래프로 시각화</strong>하여 숨겨진 패턴을 찾아보겠습니다. 📊</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  맨위로
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.indexes", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate", "toc.follow"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\ud074\ub9bd\ubcf4\ub4dc\uc5d0 \ubcf5\uc0ac\ub428", "clipboard.copy": "\ud074\ub9bd\ubcf4\ub4dc\ub85c \ubcf5\uc0ac", "search.result.more.one": "\uc774 \ubb38\uc11c\uc5d0\uc11c 1\uac1c\uc758 \uac80\uc0c9 \uacb0\uacfc \ub354 \ubcf4\uae30", "search.result.more.other": "\uc774 \ubb38\uc11c\uc5d0\uc11c #\uac1c\uc758 \uac80\uc0c9 \uacb0\uacfc \ub354 \ubcf4\uae30", "search.result.none": "\uac80\uc0c9\uc5b4\uc640 \uc77c\uce58\ud558\ub294 \ubb38\uc11c\uac00 \uc5c6\uc2b5\ub2c8\ub2e4", "search.result.one": "1\uac1c\uc758 \uc77c\uce58\ud558\ub294 \ubb38\uc11c", "search.result.other": "#\uac1c\uc758 \uc77c\uce58\ud558\ub294 \ubb38\uc11c", "search.result.placeholder": "\uac80\uc0c9\uc5b4\ub97c \uc785\ub825\ud558\uc138\uc694", "search.result.term.missing": "\ud3ec\ud568\ub418\uc9c0 \uc54a\uc740 \uac80\uc0c9\uc5b4", "select.version": "\ubc84\uc804 \uc120\ud0dd"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="https://unpkg.com/mermaid@10/dist/mermaid.min.js"></script>
+      
+        <script src="../javascripts/title-link.js"></script>
+      
+    
+  </body>
+</html>
